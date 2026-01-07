@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="factureService" class="org.example.service.FactureServicePrefix">
+        <property name="factureRepository" ref="factureRepository" />
+    </bean>
+    <bean class="org.example.controller.FactureControllerWeb">
+        <property name="factureService" ref="factureService" />
+    </bean>
+    <bean id="factureRepository" class="org.example.repository.FactureRepositoryDataBase"/>
+
+
+</beans>
